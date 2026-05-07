@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Auto-motivation Rentals</title>
+<meta name="description" content="The story behind Auto-motivation Enterprises and our rental fleet — built by the same team behind Auto Pals USA in Pompano Beach, Florida.">
+<meta name="theme-color" content="#fbf7f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .about-section {
+    background: var(--bg);
+    padding: 120px 40px;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-prose {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.85;
+  }
+  .about-prose p { margin-bottom: 22px; }
+  .about-prose strong { color: var(--text); font-weight: 600; }
+
+  .stats-section {
+    background: var(--surface-2);
+    padding: 100px 40px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .stat-cell {
+    padding: 36px 28px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.022em;
+    margin-bottom: 10px;
+  }
+  .stat-num em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .stat-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+  }
+
+  .values-section {
+    background: var(--bg);
+    padding: 120px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .values-section::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -100px;
+    width: 460px; height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,112,63,0.10) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .value-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 40px 32px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .value-num {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 22px;
+    display: block;
+    letter-spacing: -0.02em;
+  }
+  .value-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.15;
+    letter-spacing: -0.012em;
+    margin-bottom: 14px;
+  }
+  .value-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .cta-section {
+    background: var(--surface-2);
+    padding: 120px 40px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%;
+    transform: translateX(-50%);
+    width: 720px; height: 720px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,112,63,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-actions {
+    display: flex; gap: 12px;
+    justify-content: center; flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .cta-section .section-tag { justify-content: center; }
+
+  @media (max-width: 900px) {
+    .about-section, .values-section, .cta-section, .stats-section { padding: 70px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .values-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat-cell { border-bottom: 1px solid var(--border); padding: 28px 24px; }
+    .stat-cell:nth-child(2n) { border-right: none; }
+    .stat-num { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-logo"><span class="nav-logo-dot"></span>Auto-motivation <em>Rentals</em></a>
+  <div class="nav-links">
+    <a href="home.html" class="nav-link">Home</a>
+    <a href="fleet.html" class="nav-link">Fleet</a>
+    <a href="about.html" class="nav-link active">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="fleet.html" class="nav-cta">Reserve →</a>
+  </div>
+</nav>
+
+<section class="page-banner">
+  <div class="page-banner-inner">
+    <div class="page-banner-tag">About Us</div>
+    <h1 class="page-banner-title">Local team. <em>Real cars.</em> No nonsense.</h1>
+    <p class="page-banner-sub">We started in dealer auctions and we know cars inside and out. That's the same eye we bring to our rental fleet.</p>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="section">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">Our Story</div>
+        <h2 class="section-title">Built by people who <em>love</em> cars.</h2>
+      </div>
+      <div class="about-prose">
+        <p><strong>Auto-motivation Enterprises</strong> started as a sourcing service — finding the right vehicle for clients through dealer-only auctions. That's still our roots, and it's why we know cars the way we do.</p>
+        <p>The rental side grew naturally. Friends, family, and clients kept asking if they could borrow something nice for the weekend. So we built a fleet around what people actually want — clean, comfortable, well-maintained cars at fair prices, with none of the rental-counter runaround.</p>
+        <p>Every car in our fleet is hand-picked and serviced by our team. We don't sub it out. When you pick up the keys, you're getting something we'd be happy to drive ourselves.</p>
+        <p>We're based in <strong>Pompano Beach, Florida</strong>, and we keep things small on purpose — it lets us actually answer the phone when you call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="section">
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="stat-num">06+</div>
+        <div class="stat-lbl">Vehicles in fleet</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num"><em>24/7</em></div>
+        <div class="stat-lbl">Customer support</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">100%</div>
+        <div class="stat-lbl">Local owned</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">$0</div>
+        <div class="stat-lbl">Hidden fees</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values-section">
+  <div class="section">
+    <div class="section-tag">What We Stand For</div>
+    <h2 class="section-title">A few things <em>we won't compromise</em>.</h2>
+    <p class="section-sub">We've been on the receiving end of bad rental experiences. We refuse to be that.</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <span class="value-num">01</span>
+        <h3 class="value-title">Transparent Pricing</h3>
+        <p class="value-desc">The price you see is the price you pay. Taxes estimated upfront. No surprise charges at pickup.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">02</span>
+        <h3 class="value-title">Cars We Trust</h3>
+        <p class="value-desc">Every vehicle is inspected and serviced before each rental. If something's not right, we don't put it on the road.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">03</span>
+        <h3 class="value-title">Real Humans, Real Fast</h3>
+        <p class="value-desc">Call, text, or email. A person picks up — usually within the hour. Always within the day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-tag">Get Rolling</div>
+    <h2 class="section-title">Ready when <em>you are</em>.</h2>
+    <p class="section-sub" style="margin-left:auto;margin-right:auto;">Pick a car from the fleet, lock in your dates, and we'll handle the rest.</p>
+    <div class="cta-actions">
+      <a href="fleet.html" class="btn-primary">Browse the Fleet →</a>
+      <a href="contact.html" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Auto-motivation</div>
+      <div class="footer-brand-desc">Premium car rentals from the team behind Auto Pals USA. Pompano Beach, Florida.</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Site</div>
+      <a href="home.html">Home</a><a href="fleet.html">Fleet</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <a href="mailto:automotivationent@gmail.com">automotivationent@gmail.com</a>
+      <a href="tel:+19549143862">(954) 914-3862</a>
+      <a href="#">Pompano Beach, FL</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Hours</div>
+      <a href="#">Mon–Fri · 9am–7pm</a>
+      <a href="#">Sat–Sun · 10am–5pm</a>
+      <a href="#">After hours by appt.</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> Auto-motivation Enterprises LLC</div>
+    <div>Built in Pompano Beach</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "auto-motivation-rentals",
+  "version": "0.1.0",
+  "description": "Auto-motivation Enterprises — Car Rental Website",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

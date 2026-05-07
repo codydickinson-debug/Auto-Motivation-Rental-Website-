@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Auto-motivation Rentals</title>
+<meta name="description" content="Reach the Auto-motivation rental team. Call, text, email, or send us a message — we'll get back to you fast.">
+<meta name="theme-color" content="#fbf7f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .contact-section {
+    background: var(--bg);
+    padding: 120px 40px;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .contact-info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .contact-info-row {
+    display: flex; gap: 18px; align-items: flex-start;
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-info-row:last-child { border-bottom: none; }
+  .contact-info-icon {
+    width: 44px; height: 44px;
+    background: var(--surface-2);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .contact-info-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .contact-info-val {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.15;
+    letter-spacing: -0.012em;
+    word-break: break-word;
+    transition: color 0.15s;
+    display: block;
+  }
+  a.contact-info-val:hover { color: var(--accent); }
+  .contact-info-val.small {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .contact-form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 40px 36px;
+    box-shadow: var(--shadow);
+  }
+  .contact-form-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.05;
+    letter-spacing: -0.018em;
+    margin-bottom: 8px;
+  }
+  .contact-form-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 26px;
+  }
+  .contact-submit { width: 100%; justify-content: center; margin-top: 8px; }
+  .contact-fineprint {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .contact-success {
+    text-align: center;
+    padding: 24px 8px;
+  }
+  .contact-success-icon {
+    width: 56px; height: 56px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin: 0 auto 22px;
+    font-weight: 600;
+  }
+  .contact-success-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--primary);
+    letter-spacing: -0.022em;
+    margin-bottom: 12px;
+  }
+  .contact-success-msg {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    .contact-section { padding: 70px 24px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .contact-form-card { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-logo"><span class="nav-logo-dot"></span>Auto-motivation <em>Rentals</em></a>
+  <div class="nav-links">
+    <a href="home.html" class="nav-link">Home</a>
+    <a href="fleet.html" class="nav-link">Fleet</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link active">Contact</a>
+    <a href="fleet.html" class="nav-cta">Reserve →</a>
+  </div>
+</nav>
+
+<section class="page-banner">
+  <div class="page-banner-inner">
+    <div class="page-banner-tag">Get In Touch</div>
+    <h1 class="page-banner-title">Questions? <em>We've got you.</em></h1>
+    <p class="page-banner-sub">Call, text, email, or send a quick note — a real person will get back to you.</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="section">
+    <div class="contact-grid">
+      <!-- LEFT: contact info -->
+      <div class="contact-info-card">
+        <div class="contact-info-row">
+          <div class="contact-info-icon">📞</div>
+          <div>
+            <div class="contact-info-label">Call or text</div>
+            <a href="tel:+19549143862" class="contact-info-val">(954) 914-3862</a>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-info-icon">✉</div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <a href="mailto:automotivationent@gmail.com" class="contact-info-val" style="font-size:18px;letter-spacing:-0.005em;">automotivationent@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-info-icon">◉</div>
+          <div>
+            <div class="contact-info-label">Location</div>
+            <div class="contact-info-val">Pompano Beach, FL</div>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-info-icon">⌚</div>
+          <div>
+            <div class="contact-info-label">Hours</div>
+            <div class="contact-info-val small">
+              Mon–Fri · 9am–7pm<br>
+              Sat–Sun · 10am–5pm<br>
+              After hours by appointment
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: contact form -->
+      <div class="contact-form-card">
+        <div id="contact-form-container">
+          <h2 class="contact-form-title">Send a message</h2>
+          <p class="contact-form-sub">Question about a vehicle, want to extend a rental, or need something custom? Drop a note below.</p>
+          <form class="form-grid" id="contact-form">
+            <div class="form-row">
+              <label class="form-label" for="c-name">Name</label>
+              <input class="form-input" type="text" id="c-name" required>
+            </div>
+            <div class="form-row">
+              <label class="form-label" for="c-phone">Phone</label>
+              <input class="form-input" type="tel" id="c-phone">
+            </div>
+            <div class="form-row full">
+              <label class="form-label" for="c-email">Email</label>
+              <input class="form-input" type="email" id="c-email" required>
+            </div>
+            <div class="form-row full">
+              <label class="form-label" for="c-subject">Subject</label>
+              <select class="form-select" id="c-subject">
+                <option>General question</option>
+                <option>Question about a vehicle</option>
+                <option>Extend an existing rental</option>
+                <option>Long-term / corporate rental</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="form-row full">
+              <label class="form-label" for="c-msg">Message</label>
+              <textarea class="form-textarea" id="c-msg" required></textarea>
+            </div>
+            <div class="form-row full">
+              <button type="submit" class="btn-primary contact-submit" id="c-submit">Send Message →</button>
+              <div class="contact-fineprint">We typically reply within an hour during business hours.</div>
+            </div>
+          </form>
+        </div>
+
+        <div id="contact-success" class="contact-success" style="display:none;">
+          <div class="contact-success-icon">✓</div>
+          <div class="contact-success-title">Got it.</div>
+          <div class="contact-success-msg">Someone from the team will get back to you shortly. In a hurry? Call or text us at (954) 914-3862.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Auto-motivation</div>
+      <div class="footer-brand-desc">Premium car rentals from the team behind Auto Pals USA. Pompano Beach, Florida.</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Site</div>
+      <a href="home.html">Home</a><a href="fleet.html">Fleet</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <a href="mailto:automotivationent@gmail.com">automotivationent@gmail.com</a>
+      <a href="tel:+19549143862">(954) 914-3862</a>
+      <a href="#">Pompano Beach, FL</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Hours</div>
+      <a href="#">Mon–Fri · 9am–7pm</a>
+      <a href="#">Sat–Sun · 10am–5pm</a>
+      <a href="#">After hours by appt.</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> Auto-motivation Enterprises LLC</div>
+    <div>Built in Pompano Beach</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const submitBtn = document.getElementById('c-submit');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    const payload = {
+      type: 'contactForm',
+      data: {
+        name: document.getElementById('c-name').value.trim(),
+        phone: document.getElementById('c-phone').value.trim(),
+        email: document.getElementById('c-email').value.trim(),
+        subject: document.getElementById('c-subject').value,
+        message: document.getElementById('c-msg').value.trim()
+      }
+    };
+    try {
+      const res = await fetch('/api/email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Send failed');
+      document.getElementById('contact-form-container').style.display = 'none';
+      document.getElementById('contact-success').style.display = '';
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Message →';
+      alert('Sorry — something went wrong. Please try again or call us at (954) 914-3862.\n\nDetails: ' + err.message);
+    }
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

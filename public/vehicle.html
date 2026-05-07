@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve — Auto-motivation Rentals</title>
+<meta name="description" content="Reserve your rental. Pick your dates and lock it in.">
+<meta name="theme-color" content="#fbf7f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root { --font-detail: 'JetBrains Mono', 'SF Mono', Menlo, monospace; }
+
+  /* ── ISSUE MASTHEAD ── */
+  .masthead {
+    position: relative;
+    z-index: 2;
+    padding: 96px 40px 0;
+    max-width: 1320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .masthead-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-bright);
+    border-bottom: 1px solid var(--border-bright);
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .masthead-issue { color: var(--accent); font-weight: 500; }
+  .masthead-loc { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .masthead-live { display: inline-flex; align-items: center; gap: 8px; }
+  .masthead-live::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #2f9b5f;
+    border-radius: 50%;
+    animation: pulse 2.4s ease infinite;
+  }
+
+  /* ── VEHICLE MAIN SECTION ── */
+  .vehicle-main {
+    position: relative;
+    padding: 56px 40px 120px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .vehicle-main::before {
+    content: '';
+    position: absolute;
+    top: -10%; right: -8%;
+    width: 540px; height: 540px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,112,63,0.16) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: -2;
+  }
+  .vehicle-main-inner { max-width: 1320px; margin: 0 auto; position: relative; }
+
+  .vehicle-back {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--text-muted);
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+    transition: color 0.18s, transform 0.18s;
+  }
+  .vehicle-back:hover { color: var(--primary); transform: translateX(-3px); }
+
+  /* Header bar above the grid: section label + file no. */
+  .vehicle-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 28px;
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .vehicle-header-tag { color: var(--accent); }
+
+  .vehicle-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  /* ── PHOTO PLACEHOLDER ── */
+  .vehicle-photo {
+    aspect-ratio: 16/10;
+    background:
+      radial-gradient(ellipse at 25% 80%, rgba(232,112,63,0.20) 0%, transparent 60%),
+      radial-gradient(ellipse at 75% 18%, rgba(14,58,58,0.10) 0%, transparent 55%),
+      linear-gradient(135deg, #f5ede0 0%, #ede2cd 100%);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 36px;
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 24px 60px -12px rgba(14,58,58,0.18);
+  }
+  .vehicle-photo::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(rgba(14,58,58,0.05) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(90deg, rgba(14,58,58,0.05) 1px, transparent 1px) 0 0 / 36px 36px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 35%, transparent 85%);
+            mask-image: radial-gradient(ellipse at 50% 50%, black 35%, transparent 85%);
+    pointer-events: none;
+  }
+  .vehicle-photo-corner { position: absolute; width: 18px; height: 18px; }
+  .vehicle-photo-corner.tl { top: 18px; left: 18px;  border-top:    1px solid var(--accent); border-left:  1px solid var(--accent); }
+  .vehicle-photo-corner.tr { top: 18px; right: 18px; border-top:    1px solid var(--accent); border-right: 1px solid var(--accent); }
+  .vehicle-photo-corner.bl { bottom: 18px; left: 18px;  border-bottom: 1px solid var(--accent); border-left:  1px solid var(--accent); }
+  .vehicle-photo-corner.br { bottom: 18px; right: 18px; border-bottom: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+  .vehicle-photo-stamp {
+    position: absolute;
+    top: 28px; left: 28px;
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.7;
+    z-index: 1;
+  }
+  .vehicle-photo-stamp-live {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--primary);
+  }
+  .vehicle-photo-stamp-live::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: #2f9b5f;
+    border-radius: 50%;
+    animation: pulse 2.4s ease infinite;
+  }
+  .vehicle-photo-meta {
+    position: absolute;
+    bottom: 22px; right: 28px;
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    z-index: 1;
+  }
+  .vehicle-photo-svg {
+    width: 80%;
+    max-width: 540px;
+    height: auto;
+    filter: drop-shadow(0 26px 30px rgba(14,58,58,0.22));
+    color: var(--primary);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── INFO BLOCK ── */
+  .vehicle-cat {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .vehicle-name {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: 500;
+    color: var(--primary);
+    letter-spacing: -0.022em;
+    line-height: 1;
+    margin: 0 0 22px;
+  }
+  .vehicle-name em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .vehicle-blurb {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 580px;
+  }
+
+  /* ── SPECS BLOCK ── */
+  .vehicle-specs-section { margin-top: 8px; }
+  .vehicle-specs-tag {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .vehicle-specs-tag::before {
+    content: ''; width: 28px; height: 1px; background: var(--accent);
+  }
+  .vehicle-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border-bright);
+    border-bottom: 1px solid var(--border-bright);
+  }
+  .vehicle-spec {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 24px;
+    border-right: 1px dashed var(--border);
+    border-bottom: 1px dashed var(--border);
+  }
+  .vehicle-spec:nth-child(2n) { border-right: none; }
+  .vehicle-spec:nth-last-child(-n+2) { border-bottom: none; }
+  .vehicle-spec-lbl {
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .vehicle-spec-val {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.014em;
+  }
+
+  /* ── BOOKING WIDGET ── */
+  .booking-widget {
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    position: sticky;
+    top: 110px;
+    box-shadow: 0 24px 60px -12px rgba(14,58,58,0.16);
+  }
+  .booking-rate-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 4px;
+  }
+  .booking-rate-tag {
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .booking-rate {
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .booking-rate-amt {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.022em;
+  }
+  .booking-rate-amt em { color: var(--accent); font-style: italic; }
+  .booking-rate-unit {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .booking-status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #2f9b5f;
+    padding-bottom: 6px;
+  }
+  .booking-status::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: #2f9b5f;
+    border-radius: 50%;
+    animation: pulse 2.4s ease infinite;
+  }
+  .booking-tag {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 18px;
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .booking-tag::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .booking-form { display: flex; flex-direction: column; gap: 16px; }
+  .booking-row { display: flex; flex-direction: column; gap: 8px; }
+  .booking-row.split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .booking-row.split .booking-row { gap: 8px; }
+  .booking-label {
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .booking-input {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    padding: 13px 16px;
+    border-radius: var(--radius);
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .booking-input::placeholder { color: var(--text-dim); }
+  .booking-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(14,58,58,0.08);
+  }
+
+  .booking-summary {
+    margin-top: 4px;
+    padding: 20px 22px;
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    font-size: 14px;
+    border: 1px solid var(--border);
+  }
+  .booking-summary-row {
+    display: flex; justify-content: space-between;
+    padding: 6px 0;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+  }
+  .booking-summary-row.total {
+    border-top: 1px solid var(--border-bright);
+    margin-top: 12px; padding-top: 14px;
+    color: var(--primary);
+  }
+  .booking-summary-row.total span:first-child {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    align-self: center;
+  }
+  .booking-summary-row.total span:last-child {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--accent);
+    letter-spacing: -0.018em;
+    line-height: 1;
+  }
+
+  .booking-submit {
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+    background: var(--primary);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 16px 28px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.18s;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .booking-submit:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+  .booking-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .booking-fineprint {
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .booking-success {
+    text-align: center;
+    padding: 32px 8px;
+  }
+  .booking-success-icon {
+    width: 64px; height: 64px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 26px;
+    font-weight: 600;
+    box-shadow: 0 18px 40px -8px rgba(232,112,63,0.4);
+  }
+  .booking-success-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--primary);
+    letter-spacing: -0.022em;
+    margin-bottom: 14px;
+  }
+  .booking-success-msg {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s cubic-bezier(0.2, 0.6, 0.2, 1),
+                transform 0.85s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  @media (max-width: 900px) {
+    .masthead { padding: 88px 24px 0; }
+    .masthead-loc { gap: 16px; font-size: 10px; }
+    .vehicle-main { padding: 40px 24px 80px; }
+    .vehicle-grid { grid-template-columns: 1fr; gap: 36px; }
+    .booking-widget { position: static; padding: 28px 24px; }
+    .booking-rate-amt { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-logo"><span class="nav-logo-dot"></span>Auto-motivation <em>Rentals</em></a>
+  <div class="nav-links">
+    <a href="home.html" class="nav-link">Home</a>
+    <a href="fleet.html" class="nav-link active">Fleet</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="fleet.html" class="nav-cta">Reserve →</a>
+  </div>
+</nav>
+
+<!-- ISSUE MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-issue">Section · Reserve</div>
+    <div class="masthead-loc">
+      <span class="masthead-live">Live availability</span>
+      <span>Pompano Beach · 26.2378° N</span>
+      <span>24/7 support</span>
+    </div>
+  </div>
+</div>
+
+<section class="vehicle-main">
+  <div class="vehicle-main-inner">
+    <a href="fleet.html" class="vehicle-back">← Back to fleet</a>
+
+    <div class="vehicle-header-bar reveal">
+      <span><span class="vehicle-header-tag">— Vehicle ·</span> <span id="v-header-cat">Loading…</span></span>
+      <span id="v-header-file">FILE / 00</span>
+    </div>
+
+    <div class="vehicle-grid">
+      <!-- LEFT: vehicle details -->
+      <div>
+        <div class="vehicle-photo reveal">
+          <span class="vehicle-photo-corner tl"></span>
+          <span class="vehicle-photo-corner tr"></span>
+          <span class="vehicle-photo-corner bl"></span>
+          <span class="vehicle-photo-corner br"></span>
+          <div class="vehicle-photo-stamp">
+            <div id="v-photo-name">Vehicle</div>
+            <div class="vehicle-photo-stamp-live">Now booking</div>
+          </div>
+          <div class="vehicle-photo-meta" id="v-photo-meta">Unit 00 · Color</div>
+          <div id="v-photo-svg" class="vehicle-photo-svg"><!-- silhouette injected by JS --></div>
+        </div>
+
+        <div class="vehicle-info reveal">
+          <div class="vehicle-cat" id="v-cat">Category</div>
+          <h1 class="vehicle-name" id="v-name">Vehicle name</h1>
+          <p class="vehicle-blurb" id="v-blurb">Loading vehicle details…</p>
+        </div>
+
+        <div class="vehicle-specs-section reveal">
+          <div class="vehicle-specs-tag">Specifications</div>
+          <div class="vehicle-specs" id="v-specs">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: booking widget -->
+      <div class="booking-widget reveal">
+        <div id="booking-form-container">
+          <div class="booking-rate-row">
+            <div>
+              <div class="booking-rate-tag">Daily rate</div>
+              <div class="booking-rate">
+                <span class="booking-rate-amt"><em><span id="v-price">$0</span></em></span>
+                <span class="booking-rate-unit">/ day</span>
+              </div>
+            </div>
+            <div class="booking-status">Open</div>
+          </div>
+          <div class="booking-tag">Free cancellation up to 24h before pickup</div>
+
+          <form class="booking-form" id="booking-form">
+            <div class="booking-row split">
+              <div class="booking-row">
+                <label class="booking-label" for="b-start">Pickup</label>
+                <input class="booking-input" type="date" id="b-start" required>
+              </div>
+              <div class="booking-row">
+                <label class="booking-label" for="b-end">Return</label>
+                <input class="booking-input" type="date" id="b-end" required>
+              </div>
+            </div>
+            <div class="booking-row">
+              <label class="booking-label" for="b-name">Full name</label>
+              <input class="booking-input" type="text" id="b-name" placeholder="Jane Doe" required>
+            </div>
+            <div class="booking-row">
+              <label class="booking-label" for="b-email">Email</label>
+              <input class="booking-input" type="email" id="b-email" placeholder="jane@email.com" required>
+            </div>
+            <div class="booking-row">
+              <label class="booking-label" for="b-phone">Phone</label>
+              <input class="booking-input" type="tel" id="b-phone" placeholder="(954) 555-0123" required>
+            </div>
+
+            <div class="booking-summary" id="b-summary" style="display:none;">
+              <div class="booking-summary-row"><span id="b-days-label">Days</span><span id="b-days-amt">$0</span></div>
+              <div class="booking-summary-row"><span>Tax &amp; fees</span><span id="b-fees-amt">$0</span></div>
+              <div class="booking-summary-row total"><span>Total</span><span id="b-total-amt">$0</span></div>
+            </div>
+
+            <button type="submit" class="booking-submit" id="b-submit">Reserve →</button>
+            <div class="booking-fineprint">No card charged now</div>
+          </form>
+        </div>
+
+        <div id="booking-success" class="booking-success" style="display:none;">
+          <div class="booking-success-icon">✓</div>
+          <div class="booking-success-title">Reserved.</div>
+          <div class="booking-success-msg">We'll email pickup details shortly. If you don't see it within a few minutes, check spam or call us at (954) 914-3862.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Auto-motivation</div>
+      <div class="footer-brand-desc">Premium car rentals from the team behind Auto Pals USA. Pompano Beach, Florida.</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Site</div>
+      <a href="home.html">Home</a><a href="fleet.html">Fleet</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <a href="mailto:automotivationent@gmail.com">automotivationent@gmail.com</a>
+      <a href="tel:+19549143862">(954) 914-3862</a>
+      <a href="#">Pompano Beach, FL</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Hours</div>
+      <a href="#">Mon–Fri · 9am–7pm</a>
+      <a href="#">Sat–Sun · 10am–5pm</a>
+      <a href="#">After hours by appt.</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> Auto-motivation Enterprises LLC</div>
+    <div>Built in Pompano Beach</div>
+  </div>
+</footer>
+
+<script src="fleet-data.js"></script>
+<script src="fleet-loader.js"></script>
+<script>
+;(async () => {
+  await window.fleetReady;
+  // FLEET is loaded from /api/fleet (with fleet-data.js fallback). See public/fleet-loader.js.
+
+  // ── Category-based silhouettes ──
+  const SVG_SUV = `<svg viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <line x1="0" y1="190" x2="540" y2="190" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 8"/>
+    <path d="M40,178 L40,130 Q40,118 50,110 L90,102 L446,102 L490,110 Q502,118 506,130 L506,178 Z" fill="currentColor" fill-opacity="0.94" stroke="currentColor" stroke-opacity="0.5"/>
+    <path d="M90,102 L90,70 Q90,66 94,66 L442,66 Q446,66 446,70 L446,102 Z" fill="currentColor" fill-opacity="0.78"/>
+    <rect x="100" y="76" width="338" height="20" fill="#fbf7f1" fill-opacity="0.92" rx="1.5"/>
+    <line x1="206" y1="76" x2="206" y2="96" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="306" y1="76" x2="306" y2="96" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="100" y1="62" x2="438" y2="62" stroke="currentColor" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="60" y1="140" x2="500" y2="138" stroke="#e8703f" stroke-opacity="0.72" stroke-width="1.5"/>
+    <line x1="56" y1="164" x2="502" y2="164" stroke="currentColor" stroke-opacity="0.3"/>
+    <line x1="120" y1="140" x2="142" y2="140" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <line x1="220" y1="140" x2="242" y2="140" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <line x1="320" y1="140" x2="342" y2="140" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <path d="M88,178 Q146,108 204,178" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+    <path d="M340,178 Q400,108 460,178" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+    <ellipse cx="146" cy="184" rx="50" ry="18" fill="#0a2a2a"/>
+    <ellipse cx="402" cy="184" rx="50" ry="18" fill="#0a2a2a"/>
+    <circle cx="146" cy="184" r="32" fill="#0e3a3a" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+    <circle cx="402" cy="184" r="32" fill="#0e3a3a" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+    <g stroke="#fbf7f1" stroke-opacity="0.5" stroke-width="1">
+      <circle cx="146" cy="184" r="20" fill="none"/>
+      <line x1="126" y1="184" x2="166" y2="184"/>
+      <line x1="146" y1="164" x2="146" y2="204"/>
+      <line x1="131" y1="169" x2="161" y2="199"/>
+      <line x1="131" y1="199" x2="161" y2="169"/>
+      <circle cx="402" cy="184" r="20" fill="none"/>
+      <line x1="382" y1="184" x2="422" y2="184"/>
+      <line x1="402" y1="164" x2="402" y2="204"/>
+      <line x1="387" y1="169" x2="417" y2="199"/>
+      <line x1="387" y1="199" x2="417" y2="169"/>
+    </g>
+    <circle cx="146" cy="184" r="6" fill="#e8703f"/>
+    <circle cx="402" cy="184" r="6" fill="#e8703f"/>
+    <rect x="492" y="116" width="14" height="16" rx="2" fill="#fff8c0"/>
+    <ellipse cx="500" cy="124" rx="14" ry="9" fill="#fff8c0" fill-opacity="0.22"/>
+    <rect x="478" y="138" width="22" height="20" fill="currentColor" fill-opacity="0.55" rx="1"/>
+    <line x1="481" y1="143" x2="497" y2="143" stroke="#fbf7f1" stroke-opacity="0.4" stroke-width="0.8"/>
+    <line x1="481" y1="148" x2="497" y2="148" stroke="#fbf7f1" stroke-opacity="0.4" stroke-width="0.8"/>
+    <line x1="481" y1="153" x2="497" y2="153" stroke="#fbf7f1" stroke-opacity="0.4" stroke-width="0.8"/>
+    <rect x="42" y="116" width="14" height="16" rx="2" fill="#e8703f" fill-opacity="0.85"/>
+  </svg>`;
+
+  const SVG_SEDAN = `<svg viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <line x1="0" y1="172" x2="540" y2="172" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 8"/>
+    <path d="M40,158 Q44,148 56,140 L120,128 C140,108 172,92 220,84 L350,84 C390,90 432,104 482,128 L520,140 Q530,148 530,158 L530,164 L40,164 Z" fill="currentColor" fill-opacity="0.94" stroke="currentColor" stroke-opacity="0.5"/>
+    <path d="M150,128 C172,76 220,58 270,56 L320,56 C360,58 400,80 420,128 L150,128 Z" fill="currentColor" fill-opacity="0.78"/>
+    <path d="M165,124 C185,80 225,64 270,62 L320,62 C355,64 388,82 408,124 L170,124 Z" fill="#fbf7f1" fill-opacity="0.92"/>
+    <line x1="225" y1="64" x2="225" y2="124" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+    <line x1="290" y1="58" x2="290" y2="124" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+    <line x1="355" y1="64" x2="355" y2="124" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+    <line x1="60" y1="142" x2="510" y2="140" stroke="#e8703f" stroke-opacity="0.7" stroke-width="1.4"/>
+    <line x1="58" y1="158" x2="514" y2="158" stroke="currentColor" stroke-opacity="0.3"/>
+    <line x1="180" y1="142" x2="200" y2="142" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <line x1="245" y1="142" x2="265" y2="142" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <line x1="315" y1="142" x2="335" y2="142" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <path d="M100,164 Q150,108 200,164" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+    <path d="M380,164 Q430,108 480,164" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+    <ellipse cx="150" cy="166" rx="46" ry="16" fill="#0a2a2a"/>
+    <ellipse cx="430" cy="166" rx="46" ry="16" fill="#0a2a2a"/>
+    <circle cx="150" cy="166" r="28" fill="#0e3a3a" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+    <circle cx="430" cy="166" r="28" fill="#0e3a3a" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+    <g stroke="#fbf7f1" stroke-opacity="0.5" stroke-width="1">
+      <circle cx="150" cy="166" r="18" fill="none"/>
+      <line x1="132" y1="166" x2="168" y2="166"/>
+      <line x1="150" y1="148" x2="150" y2="184"/>
+      <line x1="138" y1="154" x2="162" y2="178"/>
+      <line x1="138" y1="178" x2="162" y2="154"/>
+      <circle cx="430" cy="166" r="18" fill="none"/>
+      <line x1="412" y1="166" x2="448" y2="166"/>
+      <line x1="430" y1="148" x2="430" y2="184"/>
+      <line x1="418" y1="154" x2="442" y2="178"/>
+      <line x1="418" y1="178" x2="442" y2="154"/>
+    </g>
+    <circle cx="150" cy="166" r="5" fill="#e8703f"/>
+    <circle cx="430" cy="166" r="5" fill="#e8703f"/>
+    <ellipse cx="510" cy="126" rx="7" ry="3.5" fill="#fff8c0"/>
+    <ellipse cx="510" cy="126" rx="14" ry="6" fill="#fff8c0" fill-opacity="0.22"/>
+    <rect x="42" y="124" width="14" height="6" rx="2" fill="#e8703f" fill-opacity="0.85"/>
+  </svg>`;
+
+  const SVG_SPORT = `<svg viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <line x1="0" y1="172" x2="540" y2="172" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 8"/>
+    <path d="M40,156 C56,140 96,130 132,128 L212,108 C236,88 270,78 310,75 L380,75 C420,78 460,88 500,108 L520,124 C530,130 530,142 520,154 L520,162 L40,162 Z" fill="currentColor" fill-opacity="0.94" stroke="currentColor" stroke-opacity="0.5"/>
+    <path d="M195,108 C220,68 260,55 300,52 L370,52 C402,55 432,66 458,90 L470,108 L200,108 Z" fill="currentColor" fill-opacity="0.78"/>
+    <path d="M210,104 C230,72 264,62 300,58 L368,58 C395,60 422,68 446,90 L455,104 L215,104 Z" fill="#fbf7f1" fill-opacity="0.92"/>
+    <path d="M278,60 L278,104 M340,58 L340,104" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="60" y1="142" x2="510" y2="138" stroke="#e8703f" stroke-opacity="0.7" stroke-width="1.4"/>
+    <line x1="58" y1="156" x2="514" y2="156" stroke="currentColor" stroke-opacity="0.3"/>
+    <path d="M100,162 Q150,100 200,162" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+    <path d="M380,162 Q430,100 480,162" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+    <ellipse cx="150" cy="166" rx="46" ry="16" fill="#0a2a2a"/>
+    <ellipse cx="430" cy="166" rx="46" ry="16" fill="#0a2a2a"/>
+    <circle cx="150" cy="166" r="28" fill="#0e3a3a" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+    <circle cx="430" cy="166" r="28" fill="#0e3a3a" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+    <g stroke="#fbf7f1" stroke-opacity="0.5" stroke-width="1">
+      <circle cx="150" cy="166" r="18" fill="none"/>
+      <line x1="132" y1="166" x2="168" y2="166"/>
+      <line x1="150" y1="148" x2="150" y2="184"/>
+      <line x1="138" y1="154" x2="162" y2="178"/>
+      <line x1="138" y1="178" x2="162" y2="154"/>
+      <circle cx="430" cy="166" r="18" fill="none"/>
+      <line x1="412" y1="166" x2="448" y2="166"/>
+      <line x1="430" y1="148" x2="430" y2="184"/>
+      <line x1="418" y1="154" x2="442" y2="178"/>
+      <line x1="418" y1="178" x2="442" y2="154"/>
+    </g>
+    <circle cx="150" cy="166" r="5" fill="#e8703f"/>
+    <circle cx="430" cy="166" r="5" fill="#e8703f"/>
+    <ellipse cx="510" cy="126" rx="7" ry="3.5" fill="#fff8c0"/>
+    <ellipse cx="510" cy="126" rx="18" ry="8" fill="#fff8c0" fill-opacity="0.22"/>
+    <rect x="42" y="124" width="14" height="6" rx="2" fill="#e8703f" fill-opacity="0.85"/>
+  </svg>`;
+
+  const SILHOUETTES = {
+    Sedan:  SVG_SEDAN,
+    SUV:    SVG_SUV,
+    Luxury: SVG_SUV,
+    Sport:  SVG_SPORT,
+    Van:    SVG_SUV
+  };
+
+  // ── Lookup the vehicle ──
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id') || (FLEET[0] && FLEET[0].id);
+  const v = FLEET.find(c => c.id === id) || FLEET[0];
+  const vIndex = FLEET.findIndex(c => c.id === v.id);
+
+  // ── Render ──
+  document.getElementById('v-cat').textContent = v.category + ' · ' + v.seats + ' seats';
+  document.getElementById('v-blurb').textContent = v.blurb;
+  document.getElementById('v-price').textContent = '$' + v.price;
+  document.getElementById('v-photo-name').textContent = 'Vehicle · ' + v.category;
+  document.getElementById('v-photo-meta').textContent = 'Unit ' + String(vIndex + 1).padStart(2, '0') + ' · ' + v.color;
+  document.getElementById('v-header-cat').textContent = v.category + ' · ' + v.model;
+  document.getElementById('v-header-file').textContent = 'FILE / ' + String(vIndex + 1).padStart(2, '0');
+  document.title = v.name + ' — Auto-motivation Rentals';
+
+  // Editorial name treatment: italic em on the model word(s)
+  const yearMakePart = v.name.replace(' ' + v.model, '');
+  document.getElementById('v-name').innerHTML = yearMakePart + ' <em>' + v.model + '</em>';
+
+  // Specs grid
+  document.getElementById('v-specs').innerHTML = Object.entries(v.detailSpecs).map(([k, val]) => `
+    <div class="vehicle-spec">
+      <div class="vehicle-spec-lbl">${k}</div>
+      <div class="vehicle-spec-val">${val}</div>
+    </div>
+  `).join('');
+
+  // Silhouette
+  document.getElementById('v-photo-svg').innerHTML = SILHOUETTES[v.category] || SVG_SEDAN;
+
+  // ── Booking widget ──
+  const startEl   = document.getElementById('b-start');
+  const endEl     = document.getElementById('b-end');
+  const summary   = document.getElementById('b-summary');
+  const daysLabel = document.getElementById('b-days-label');
+  const daysAmt   = document.getElementById('b-days-amt');
+  const feesAmt   = document.getElementById('b-fees-amt');
+  const totalAmt  = document.getElementById('b-total-amt');
+
+  const today = new Date().toISOString().split('T')[0];
+  startEl.min = today;
+  endEl.min = today;
+
+  function calcDays() {
+    if (!startEl.value || !endEl.value) return 0;
+    const s = new Date(startEl.value);
+    const e = new Date(endEl.value);
+    const ms = e - s;
+    if (ms <= 0) return 0;
+    return Math.ceil(ms / (1000 * 60 * 60 * 24));
+  }
+  function updateSummary() {
+    const days = calcDays();
+    if (days <= 0) { summary.style.display = 'none'; return; }
+    const subtotal = days * v.price;
+    const fees = Math.round(subtotal * 0.085);
+    const total = subtotal + fees;
+    daysLabel.textContent = `${days} day${days === 1 ? '' : 's'} × $${v.price}`;
+    daysAmt.textContent = '$' + subtotal.toLocaleString();
+    feesAmt.textContent = '$' + fees.toLocaleString();
+    totalAmt.textContent = '$' + total.toLocaleString();
+    summary.style.display = '';
+  }
+  startEl.addEventListener('change', () => {
+    if (startEl.value) endEl.min = startEl.value;
+    updateSummary();
+  });
+  endEl.addEventListener('change', updateSummary);
+
+  document.getElementById('booking-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const submitBtn = document.getElementById('b-submit');
+    const days = calcDays();
+    if (days <= 0) {
+      alert('Please pick a return date after your pickup date.');
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    const payload = {
+      vehicleId: id,
+      vehicleName: v.name,
+      vehicleCategory: v.category,
+      dailyRate: v.price,
+      startDate: startEl.value,
+      endDate: endEl.value,
+      days,
+      totalEstimate: days * v.price + Math.round(days * v.price * 0.085),
+      fullName: document.getElementById('b-name').value.trim(),
+      email: document.getElementById('b-email').value.trim(),
+      phone: document.getElementById('b-phone').value.trim()
+    };
+    try {
+      const res = await fetch('/api/booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Reservation failed');
+      document.getElementById('booking-form-container').style.display = 'none';
+      document.getElementById('booking-success').style.display = '';
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Reserve →';
+      alert('Sorry — something went wrong. Please try again or call us at (954) 914-3862.\n\nDetails: ' + err.message);
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll-reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto-motivation Rentals — Premium Car Rentals in South Florida</title>
+<meta name="description" content="Premium car rentals in Pompano Beach, FL. A curated fleet, no counters, no nonsense. Pick your car, lock your dates, drive away.">
+<meta name="theme-color" content="#fbf7f1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+  /* ── PAGE-LOCAL TOKENS ── */
+  :root { --font-detail: 'JetBrains Mono', 'SF Mono', Menlo, monospace; }
+
+  /* ── ISSUE MASTHEAD (between nav and hero) ── */
+  .masthead {
+    position: relative;
+    z-index: 2;
+    padding: 96px 40px 0;
+    max-width: 1320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .masthead-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-bright);
+    border-bottom: 1px solid var(--border-bright);
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .masthead-issue { color: var(--accent); font-weight: 500; }
+  .masthead-loc { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .masthead-live {
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .masthead-live::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #2f9b5f;
+    border-radius: 50%;
+    animation: pulse 2.4s ease infinite;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 72px 40px 96px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero::before {
+    /* Sunset sun aurora — slowly drifts */
+    content: '';
+    position: absolute;
+    top: -15%; right: -12%;
+    width: 760px; height: 760px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,112,63,0.22) 0%, rgba(232,112,63,0.06) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: -2;
+    animation: sun-drift 22s ease-in-out infinite alternate;
+  }
+  .hero::after {
+    /* Deep teal pool bottom-left */
+    content: '';
+    position: absolute;
+    bottom: -22%; left: -12%;
+    width: 580px; height: 580px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,58,58,0.13) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: -2;
+  }
+  @keyframes sun-drift {
+    from { transform: translate(0, 0); }
+    to   { transform: translate(-32px, 22px); }
+  }
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(rgba(14,58,58,0.045) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, rgba(14,58,58,0.045) 1px, transparent 1px) 0 0 / 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 80%);
+            mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 80%);
+    pointer-events: none;
+  }
+  .hero-watermark {
+    position: absolute;
+    bottom: -5%; left: -2%;
+    font-family: var(--font-display);
+    font-size: clamp(160px, 28vw, 420px);
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(14,58,58,0.045);
+    line-height: 0.78;
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    user-select: none;
+    z-index: -1;
+  }
+
+  .hero-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 56px 0 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) 0.05s forwards;
+  }
+  .hero-eyebrow-rule {
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 11vw, 168px);
+    font-weight: 400;
+    color: var(--primary);
+    line-height: 0.92;
+    letter-spacing: -0.028em;
+    margin: 0;
+    opacity: 0;
+    animation: fadeUp 0.95s cubic-bezier(0.2, 0.6, 0.2, 1) 0.15s forwards;
+  }
+  .hero-title-line { display: block; }
+  .hero-title-line.indent { padding-left: clamp(40px, 8vw, 160px); }
+  .hero-title-italic {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+  }
+  .hero-meta-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 64px;
+    align-items: end;
+    margin-top: 64px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border-bright);
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) 0.35s forwards;
+  }
+  .hero-lede {
+    max-width: 520px;
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin: 0;
+  }
+  .hero-lede::first-letter {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--accent);
+    float: left;
+    line-height: 0.9;
+    margin: 4px 10px 0 0;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ── DATELINE — newsprint-style stat strip ── */
+  .dateline {
+    margin-top: 80px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border-bright);
+    border-bottom: 1px solid var(--border-bright);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) 0.55s forwards;
+  }
+  .dateline-cell {
+    padding: 0 28px;
+    border-right: 1px dashed var(--border-bright);
+  }
+  .dateline-cell:last-child { border-right: none; }
+  .dateline-cell:first-child { padding-left: 0; }
+  .dateline-num {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4vw, 44px);
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.022em;
+    margin-bottom: 10px;
+  }
+  .dateline-num em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .dateline-lbl {
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ── FEATURED VEHICLE — magazine clipping ── */
+  .featured-section {
+    padding: 0 40px 140px;
+    max-width: 1320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .featured-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    margin: 96px 0 32px;
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .featured-section-head-tag { color: var(--accent); }
+  .featured {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 36px 80px -20px rgba(14,58,58,0.18);
+    transition: transform 0.4s cubic-bezier(0.2, 0.6, 0.2, 1), box-shadow 0.4s;
+    color: var(--text);
+  }
+  .featured:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 44px 100px -16px rgba(14,58,58,0.22);
+  }
+  .featured-visual {
+    position: relative;
+    min-height: 480px;
+    background:
+      radial-gradient(ellipse at 25% 80%, rgba(232,112,63,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse at 75% 18%, rgba(14,58,58,0.10) 0%, transparent 55%),
+      linear-gradient(135deg, #f5ede0 0%, #ede2cd 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+  }
+  .featured-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(rgba(14,58,58,0.05) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(90deg, rgba(14,58,58,0.05) 1px, transparent 1px) 0 0 / 36px 36px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 35%, transparent 85%);
+            mask-image: radial-gradient(ellipse at 50% 50%, black 35%, transparent 85%);
+    pointer-events: none;
+  }
+  .featured-corners span { position: absolute; width: 18px; height: 18px; }
+  .featured-corners .tl { top: 18px; left: 18px;  border-top:    1px solid var(--accent); border-left:  1px solid var(--accent); }
+  .featured-corners .tr { top: 18px; right: 18px; border-top:    1px solid var(--accent); border-right: 1px solid var(--accent); }
+  .featured-corners .bl { bottom: 18px; left: 18px;  border-bottom: 1px solid var(--accent); border-left:  1px solid var(--accent); }
+  .featured-corners .br { bottom: 18px; right: 18px; border-bottom: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+  .featured-stamp {
+    position: absolute;
+    top: 28px; left: 28px;
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .featured-stamp-live {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--primary);
+  }
+  .featured-stamp-live::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: #2f9b5f;
+    border-radius: 50%;
+    animation: pulse 2.4s ease infinite;
+  }
+  .featured-no {
+    position: absolute;
+    bottom: 28px; right: 28px;
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .car-svg {
+    width: 86%;
+    max-width: 580px;
+    height: auto;
+    filter: drop-shadow(0 32px 36px rgba(14,58,58,0.22));
+    color: var(--primary);
+    position: relative;
+    z-index: 1;
+    transition: transform 0.6s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .featured:hover .car-svg { transform: translateX(8px); }
+
+  .featured-body {
+    padding: 56px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 36px;
+  }
+  .featured-cat {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .featured-name {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 0.98;
+    letter-spacing: -0.022em;
+    margin: 0 0 18px;
+  }
+  .featured-name em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .featured-blurb {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin: 0;
+    max-width: 420px;
+  }
+  .featured-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .featured-spec {
+    padding: 18px 0;
+    border-right: 1px dashed var(--border);
+  }
+  .featured-spec:last-child { border-right: none; }
+  .featured-spec-lbl {
+    font-family: var(--font-detail);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .featured-spec-val {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.012em;
+  }
+  .featured-spec-val em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .featured-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .featured-rate {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.022em;
+  }
+  .featured-rate em { color: var(--accent); }
+  .featured-rate-unit {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    font-style: normal;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-left: 6px;
+  }
+  .featured-cta {
+    background: var(--primary);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 26px;
+    border-radius: var(--radius-pill);
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .featured:hover .featured-cta { background: var(--accent); transform: translateX(4px); }
+
+  /* ── MARQUEE ── */
+  .marquee {
+    background: var(--primary);
+    color: rgba(251,247,241,0.92);
+    padding: 28px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--primary-dim);
+    border-bottom: 1px solid var(--primary-dim);
+    position: relative;
+    z-index: 2;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 64px;
+    width: max-content;
+    animation: scroll-x 40s linear infinite;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.012em;
+    line-height: 1;
+    align-items: center;
+    will-change: transform;
+  }
+  .marquee-track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 64px;
+  }
+  .marquee-track span::after {
+    content: '◇';
+    color: var(--accent);
+    font-size: 14px;
+    font-style: normal;
+  }
+
+  /* ── FLEET PREVIEW ── */
+  .fleet-section {
+    padding: 140px 40px 120px;
+    position: relative;
+  }
+  .fleet-inner { max-width: 1320px; margin: 0 auto; }
+  .fleet-section-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 64px;
+    align-items: end;
+    margin-bottom: 72px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border-bright);
+  }
+  .fleet-section-head-num {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10vw, 144px);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+  }
+  .fleet-section-head-text { padding-bottom: 18px; }
+  .fleet-section-tag {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+  .fleet-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+  }
+  .fleet-section-title em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .fleet-section-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 540px;
+    margin: 0;
+  }
+  .fleet-cta-row { display: flex; justify-content: center; margin-top: 64px; }
+
+  /* ── WHY US — editorial table-of-contents ── */
+  .why-section {
+    background: var(--surface-2);
+    padding: 140px 40px;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .why-section::before {
+    content: '';
+    position: absolute;
+    top: -10%; right: -8%;
+    width: 540px; height: 540px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,112,63,0.10) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .why-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.4fr;
+    gap: 96px;
+    position: relative;
+    z-index: 1;
+  }
+  .why-intro {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+  .why-intro-tag {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .why-intro-tag::before {
+    content: ''; width: 32px; height: 1px; background: var(--accent);
+  }
+  .why-intro-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.022em;
+    margin: 0 0 22px;
+  }
+  .why-intro-title em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .why-intro-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 380px;
+    margin: 0;
+  }
+  .why-list { display: flex; flex-direction: column; }
+  .why-item {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 32px;
+    padding: 36px 0;
+    border-top: 1px solid var(--border-bright);
+    align-items: start;
+    transition: padding-left 0.3s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .why-item:last-child { border-bottom: 1px solid var(--border-bright); }
+  .why-item:hover { padding-left: 16px; }
+  .why-num {
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .why-content { padding-top: 6px; }
+  .why-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.15;
+    letter-spacing: -0.014em;
+    margin: 0 0 12px;
+  }
+  .why-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 540px;
+    margin: 0;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--bg);
+    padding: 160px 40px 140px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -260px; left: 50%;
+    transform: translateX(-50%);
+    width: 980px; height: 980px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,112,63,0.14) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-tag {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .cta-tag::before, .cta-tag::after {
+    content: ''; width: 32px; height: 1px; background: var(--accent);
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.024em;
+    margin: 0 0 32px;
+  }
+  .cta-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+    position: relative;
+    display: inline-block;
+  }
+  .cta-title em::after {
+    content: '';
+    position: absolute;
+    bottom: -10px; left: 0; right: 0;
+    height: 14px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'><path d='M2 9 C 60 4, 120 12, 180 6 S 280 9, 298 5' stroke='%23e8703f' stroke-width='2.4' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+  .cta-sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    max-width: 600px;
+    margin: 0 auto 44px;
+  }
+  .cta-actions {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  }
+
+  /* ── FAQ — journal Q/A ── */
+  .faq-section {
+    background: var(--surface-2);
+    padding: 140px 40px;
+    border-top: 1px solid var(--border);
+  }
+  .faq-inner { max-width: 960px; margin: 0 auto; }
+  .faq-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 56px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border-bright);
+  }
+  .faq-num {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10vw, 144px);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+  }
+  .faq-head-text { padding-bottom: 14px; }
+  .faq-head-tag {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .faq-head-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .faq-head-title em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .faq-list { border-top: 1px solid var(--border-bright); }
+  .faq-item { border-bottom: 1px solid var(--border-bright); }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 30px 0;
+    display: grid;
+    grid-template-columns: 56px 1fr 32px;
+    gap: 20px;
+    align-items: center;
+    text-align: left;
+    transition: padding-left 0.3s cubic-bezier(0.2, 0.6, 0.2, 1);
+    font: inherit;
+  }
+  .faq-q:hover { padding-left: 14px; }
+  .faq-q-mark {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 0.9;
+  }
+  .faq-q-text {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+  }
+  .faq-chevron {
+    width: 20px; height: 20px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .faq-chevron::before, .faq-chevron::after {
+    content: '';
+    position: absolute;
+    background: var(--text-muted);
+    transition: transform 0.3s cubic-bezier(0.2, 0.6, 0.2, 1), background 0.3s;
+  }
+  .faq-chevron::before { top: 9px; left: 0; right: 0; height: 2px; }
+  .faq-chevron::after  { left: 9px; top: 0; bottom: 0; width: 2px; }
+  .faq-item.open .faq-chevron::after  { transform: rotate(90deg); }
+  .faq-item.open .faq-chevron::before,
+  .faq-item.open .faq-chevron::after  { background: var(--accent); }
+  .faq-a-wrap {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .faq-item.open .faq-a-wrap { max-height: 360px; }
+  .faq-a-mark {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 24px;
+    color: var(--text-muted);
+    padding-top: 2px;
+  }
+  .faq-a {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    padding-bottom: 32px;
+    max-width: 660px;
+    margin: 0;
+  }
+
+  /* ── Reveal animation (IntersectionObserver) ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s cubic-bezier(0.2, 0.6, 0.2, 1),
+                transform 0.85s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .hero-eyebrow, .hero-title, .hero-meta-row, .dateline { animation: none !important; opacity: 1 !important; }
+    .hero::before { animation: none !important; }
+    .marquee-track { animation: none !important; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .featured { grid-template-columns: 1fr; }
+    .featured-visual { min-height: 380px; border-right: none; border-bottom: 1px solid var(--border); }
+    .featured-body { padding: 44px 36px; }
+    .why-inner { grid-template-columns: 1fr; gap: 56px; }
+    .why-intro { position: static; }
+  }
+  @media (max-width: 900px) {
+    .masthead { padding: 88px 24px 0; }
+    .masthead-loc { gap: 16px; font-size: 10px; }
+    .hero { padding: 56px 24px 80px; }
+    .hero-meta-row { grid-template-columns: 1fr; gap: 32px; align-items: start; }
+    .hero-title-line.indent { padding-left: 0; }
+    .dateline { grid-template-columns: 1fr 1fr; }
+    .dateline-cell {
+      padding: 18px 18px !important;
+      border-right: 1px dashed var(--border-bright);
+      border-bottom: 1px dashed var(--border-bright);
+    }
+    .dateline-cell:nth-child(2n) { border-right: none; }
+    .dateline-cell:nth-last-child(-n+2) { border-bottom: none; }
+    .featured-section { padding: 0 24px 80px; }
+    .featured-section-head { margin: 64px 0 24px; }
+    .fleet-section { padding: 80px 24px; }
+    .fleet-section-head { grid-template-columns: 1fr; gap: 18px; }
+    .why-section, .cta-section, .faq-section { padding: 80px 24px; }
+    .why-item { grid-template-columns: 64px 1fr; gap: 20px; }
+    .why-num { font-size: 44px; }
+    .marquee-track { font-size: 22px; gap: 36px; }
+    .marquee-track span { gap: 36px; }
+    .hero-watermark { display: none; }
+    .faq-q { grid-template-columns: 32px 1fr 20px; gap: 14px; padding: 24px 0; }
+    .faq-q-mark { font-size: 26px; }
+    .faq-q-text { font-size: 18px; }
+    .faq-a-wrap { grid-template-columns: 32px 1fr; gap: 14px; }
+    .faq-head { grid-template-columns: 1fr; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="home.html" class="nav-logo"><span class="nav-logo-dot"></span>Auto-motivation <em>Rentals</em></a>
+  <div class="nav-links">
+    <a href="home.html" class="nav-link active">Home</a>
+    <a href="fleet.html" class="nav-link">Fleet</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="fleet.html" class="nav-cta">Reserve →</a>
+  </div>
+</nav>
+
+<!-- ISSUE MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-issue">Vol. 01 · Issue No. 04</div>
+    <div class="masthead-loc">
+      <span class="masthead-live">Now booking</span>
+      <span>Pompano Beach · 26.2378° N</span>
+      <span>Est. 2024</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-watermark">drive.</div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-rule"></span>
+      Premium Car Rentals · A1A &amp; Beyond
+    </div>
+    <h1 class="hero-title">
+      <span class="hero-title-line">Drive South</span>
+      <span class="hero-title-line indent">Florida in <span class="hero-title-italic">style.</span></span>
+    </h1>
+    <div class="hero-meta-row">
+      <p class="hero-lede">A curated fleet of premium rentals — quietly maintained, properly photographed, ready when you are. No counters, no hidden fees, no nonsense. Pick your car, lock your dates, drive away.</p>
+      <div class="hero-actions">
+        <a href="fleet.html" class="btn-primary">Browse the Fleet →</a>
+        <a href="tel:+19549143862" class="btn-ghost">(954) 914-3862</a>
+      </div>
+    </div>
+    <div class="dateline">
+      <div class="dateline-cell">
+        <div class="dateline-num">30<em>+</em></div>
+        <div class="dateline-lbl">Vehicles in fleet</div>
+      </div>
+      <div class="dateline-cell">
+        <div class="dateline-num"><em>24/7</em></div>
+        <div class="dateline-lbl">Customer support</div>
+      </div>
+      <div class="dateline-cell">
+        <div class="dateline-num">$0</div>
+        <div class="dateline-lbl">Hidden fees</div>
+      </div>
+      <div class="dateline-cell">
+        <div class="dateline-num">FL</div>
+        <div class="dateline-lbl">Local owned</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED VEHICLE -->
+<section class="featured-section">
+  <div class="featured-section-head reveal">
+    <span><span class="featured-section-head-tag">— Featured ·</span> The luxury flagship</span>
+    <span>FILE / 01</span>
+  </div>
+  <a href="vehicle.html?id=escalade-2023" class="featured reveal" aria-label="Featured vehicle: 2023 Cadillac Escalade">
+    <div class="featured-visual">
+      <div class="featured-corners">
+        <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+      </div>
+      <div class="featured-stamp">
+        <div>Featured · Full-size SUV</div>
+        <div class="featured-stamp-live">Now booking</div>
+      </div>
+      <div class="featured-no">UNIT.LUX — 7 SEATS</div>
+      <!-- Refined SUV silhouette (Escalade) -->
+      <svg class="car-svg" viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <line x1="0" y1="190" x2="540" y2="190" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 8"/>
+        <!-- Lower body -->
+        <path d="M40,178 L40,130 Q40,118 50,110 L90,102 L446,102 L490,110 Q502,118 506,130 L506,178 Z"
+              fill="currentColor" fill-opacity="0.94" stroke="currentColor" stroke-opacity="0.5"/>
+        <!-- Greenhouse / cabin -->
+        <path d="M90,102 L90,70 Q90,66 94,66 L442,66 Q446,66 446,70 L446,102 Z"
+              fill="currentColor" fill-opacity="0.78"/>
+        <!-- Glass -->
+        <rect x="100" y="76" width="338" height="20" fill="#fbf7f1" fill-opacity="0.92" rx="1.5"/>
+        <!-- Pillars between glass panes -->
+        <line x1="206" y1="76" x2="206" y2="96" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"/>
+        <line x1="306" y1="76" x2="306" y2="96" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"/>
+        <!-- Roof rails (luxury SUV) -->
+        <line x1="100" y1="62" x2="438" y2="62" stroke="currentColor" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Belt-line accent (coral) -->
+        <line x1="60" y1="140" x2="500" y2="138" stroke="#e8703f" stroke-opacity="0.72" stroke-width="1.5"/>
+        <!-- Lower body line -->
+        <line x1="56" y1="164" x2="502" y2="164" stroke="currentColor" stroke-opacity="0.3"/>
+        <!-- Door handles -->
+        <line x1="120" y1="140" x2="142" y2="140" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+        <line x1="220" y1="140" x2="242" y2="140" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+        <line x1="320" y1="140" x2="342" y2="140" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+        <!-- Wheel arches -->
+        <path d="M88,178 Q146,108 204,178" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+        <path d="M340,178 Q400,108 460,178" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+        <!-- Wheels -->
+        <ellipse cx="146" cy="184" rx="50" ry="18" fill="#0a2a2a"/>
+        <ellipse cx="402" cy="184" rx="50" ry="18" fill="#0a2a2a"/>
+        <circle cx="146" cy="184" r="32" fill="#0e3a3a" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+        <circle cx="402" cy="184" r="32" fill="#0e3a3a" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+        <!-- Spokes -->
+        <g stroke="#fbf7f1" stroke-opacity="0.5" stroke-width="1">
+          <circle cx="146" cy="184" r="20" fill="none"/>
+          <line x1="126" y1="184" x2="166" y2="184"/>
+          <line x1="146" y1="164" x2="146" y2="204"/>
+          <line x1="131" y1="169" x2="161" y2="199"/>
+          <line x1="131" y1="199" x2="161" y2="169"/>
+          <circle cx="402" cy="184" r="20" fill="none"/>
+          <line x1="382" y1="184" x2="422" y2="184"/>
+          <line x1="402" y1="164" x2="402" y2="204"/>
+          <line x1="387" y1="169" x2="417" y2="199"/>
+          <line x1="387" y1="199" x2="417" y2="169"/>
+        </g>
+        <!-- Hub caps -->
+        <circle cx="146" cy="184" r="6" fill="#e8703f"/>
+        <circle cx="402" cy="184" r="6" fill="#e8703f"/>
+        <!-- Headlight -->
+        <rect x="492" y="116" width="14" height="16" rx="2" fill="#fff8c0"/>
+        <ellipse cx="500" cy="124" rx="14" ry="9" fill="#fff8c0" fill-opacity="0.22"/>
+        <!-- Grille -->
+        <rect x="478" y="138" width="22" height="20" fill="currentColor" fill-opacity="0.55" rx="1"/>
+        <line x1="481" y1="143" x2="497" y2="143" stroke="#fbf7f1" stroke-opacity="0.4" stroke-width="0.8"/>
+        <line x1="481" y1="148" x2="497" y2="148" stroke="#fbf7f1" stroke-opacity="0.4" stroke-width="0.8"/>
+        <line x1="481" y1="153" x2="497" y2="153" stroke="#fbf7f1" stroke-opacity="0.4" stroke-width="0.8"/>
+        <!-- Taillight -->
+        <rect x="42" y="116" width="14" height="16" rx="2" fill="#e8703f" fill-opacity="0.85"/>
+      </svg>
+    </div>
+    <div class="featured-body">
+      <div>
+        <div class="featured-cat">2023 · Luxury · Full-size SUV</div>
+        <h2 class="featured-name">Cadillac <em>Escalade</em>.</h2>
+        <p class="featured-blurb">Full-size luxury SUV. The one you take when the dinner is fancy and the party of seven still needs to look like a party of seven.</p>
+      </div>
+      <div>
+        <div class="featured-specs">
+          <div class="featured-spec">
+            <div class="featured-spec-lbl">Drive</div>
+            <div class="featured-spec-val">AWD</div>
+          </div>
+          <div class="featured-spec">
+            <div class="featured-spec-lbl">Seats</div>
+            <div class="featured-spec-val">07</div>
+          </div>
+          <div class="featured-spec">
+            <div class="featured-spec-lbl">Status</div>
+            <div class="featured-spec-val" style="color:#2f9b5f;">Open</div>
+          </div>
+        </div>
+        <div class="featured-footer">
+          <div>
+            <span class="featured-rate"><em>$200</em></span><span class="featured-rate-unit">/ day</span>
+          </div>
+          <span class="featured-cta">Reserve →</span>
+        </div>
+      </div>
+    </div>
+  </a>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Cadillac Escalade</span>
+    <span>Jeep Wrangler</span>
+    <span>GMC Yukon XL</span>
+    <span>Chevrolet Camaro</span>
+    <span>Toyota Corolla</span>
+    <span>Honda Civic</span>
+    <span>Nissan Altima</span>
+    <span>Buick Encore</span>
+    <span>Cadillac Escalade</span>
+    <span>Jeep Wrangler</span>
+    <span>GMC Yukon XL</span>
+    <span>Chevrolet Camaro</span>
+    <span>Toyota Corolla</span>
+    <span>Honda Civic</span>
+    <span>Nissan Altima</span>
+    <span>Buick Encore</span>
+  </div>
+</div>
+
+<!-- FLEET PREVIEW -->
+<section class="fleet-section">
+  <div class="fleet-inner">
+    <div class="fleet-section-head reveal">
+      <div class="fleet-section-head-num">01</div>
+      <div class="fleet-section-head-text">
+        <div class="fleet-section-tag">Section · The Fleet</div>
+        <h2 class="fleet-section-title">Pick your <em>ride</em>.</h2>
+        <p class="fleet-section-sub">A handpicked lineup. Every car inspected, serviced, and ready to roll. Click any vehicle for the full spec sheet.</p>
+      </div>
+    </div>
+
+    <div class="fleet-grid reveal" id="home-fleet-grid">
+      <!-- 3 cards rendered by JS from fleet-data.js (see picks in script below) -->
+    </div>
+    <div class="fleet-cta-row reveal">
+      <a href="fleet.html" class="btn-link">See the full fleet →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="why-inner">
+    <div class="why-intro reveal">
+      <div class="why-intro-tag">Section · Built different</div>
+      <h2 class="why-intro-title">No counters. <em>No catch.</em></h2>
+      <p class="why-intro-sub">We hate bad rental experiences. So we built one we'd actually want to use ourselves — quiet, fast, honest.</p>
+    </div>
+    <div class="why-list">
+      <div class="why-item reveal">
+        <span class="why-num">01</span>
+        <div class="why-content">
+          <h3 class="why-title">Instant Booking</h3>
+          <p class="why-desc">Pick your car, lock your dates, get a confirmation email. Under a minute, end to end. No waiting on a callback, no faxing a license.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-num">02</span>
+        <div class="why-content">
+          <h3 class="why-title">Hand-picked Fleet</h3>
+          <p class="why-desc">Every car is inspected and serviced by our team. Nothing on the road we wouldn't drive ourselves on a Sunday.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-num">03</span>
+        <div class="why-content">
+          <h3 class="why-title">Local Operated</h3>
+          <p class="why-desc">Pompano Beach based, Pompano Beach owned. We know the area, we know the cars, we know our customers.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-num">04</span>
+        <div class="why-content">
+          <h3 class="why-title">Real Humans</h3>
+          <p class="why-desc">Need to extend? Got a question on pickup? Reach a person, not a bot. Day, night, weekend.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <div class="cta-tag">Ready when you are</div>
+    <h2 class="cta-title">Pick a car. <em>Hit the road.</em></h2>
+    <p class="cta-sub">Weekend escape. Wedding car. A smarter way to get around. Whatever the trip — we've got the ride.</p>
+    <div class="cta-actions">
+      <a href="fleet.html" class="btn-primary">Browse the Fleet →</a>
+      <a href="contact.html" class="btn-outline">Talk to Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-head reveal">
+      <div class="faq-num">02</div>
+      <div class="faq-head-text">
+        <div class="faq-head-tag">Section · Frequently asked</div>
+        <h2 class="faq-head-title">Quick <em>answers</em>.</h2>
+      </div>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span class="faq-q-mark">Q.</span>
+          <span class="faq-q-text">What do I need to rent?</span>
+          <span class="faq-chevron"></span>
+        </button>
+        <div class="faq-a-wrap">
+          <span class="faq-a-mark">A.</span>
+          <p class="faq-a">A valid driver's license, a credit card in your name, and proof of insurance. Renters must be 21 or older — additional fee may apply for renters under 25.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span class="faq-q-mark">Q.</span>
+          <span class="faq-q-text">Where do I pick up the car?</span>
+          <span class="faq-chevron"></span>
+        </button>
+        <div class="faq-a-wrap">
+          <span class="faq-a-mark">A.</span>
+          <p class="faq-a">Pompano Beach, FL. Exact address and pickup instructions land in your confirmation email. Local delivery may be available — ask us.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span class="faq-q-mark">Q.</span>
+          <span class="faq-q-text">Can I extend my rental?</span>
+          <span class="faq-chevron"></span>
+        </button>
+        <div class="faq-a-wrap">
+          <span class="faq-a-mark">A.</span>
+          <p class="faq-a">Yes — call or text us before your return time and we'll handle the extension if the car is available. No paperwork, no extra fees beyond the additional days.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span class="faq-q-mark">Q.</span>
+          <span class="faq-q-text">Is insurance included?</span>
+          <span class="faq-chevron"></span>
+        </button>
+        <div class="faq-a-wrap">
+          <span class="faq-a-mark">A.</span>
+          <p class="faq-a">Personal auto insurance or your credit card's rental coverage typically applies. We can also offer supplemental coverage at pickup. Reach out if you have questions.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span class="faq-q-mark">Q.</span>
+          <span class="faq-q-text">What's your cancellation policy?</span>
+          <span class="faq-chevron"></span>
+        </button>
+        <div class="faq-a-wrap">
+          <span class="faq-a-mark">A.</span>
+          <p class="faq-a">Free cancellation up to 24 hours before your pickup time. Closer than that, please call us — we'll work with you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Auto-motivation</div>
+      <div class="footer-brand-desc">Premium car rentals from the team behind Auto Pals USA. Pompano Beach, Florida.</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Site</div>
+      <a href="home.html">Home</a>
+      <a href="fleet.html">Fleet</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <a href="mailto:automotivationent@gmail.com">automotivationent@gmail.com</a>
+      <a href="tel:+19549143862">(954) 914-3862</a>
+      <a href="#">Pompano Beach, FL</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Hours</div>
+      <a href="#">Mon–Fri · 9am–7pm</a>
+      <a href="#">Sat–Sun · 10am–5pm</a>
+      <a href="#">After hours by appt.</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> Auto-motivation Enterprises LLC</div>
+    <div>Built in Pompano Beach</div>
+  </div>
+</footer>
+
+<script src="fleet-data.js"></script>
+<script src="fleet-loader.js"></script>
+<script>
+;(async () => {
+  await window.fleetReady;
+  // ── Fleet preview cards: 3 picks (premium SUV / adventure / daily) ──
+  const HOME_PICKS = ['yukon-xl-2021', 'wrangler-2023', 'corolla-2019'];
+  const homeGrid = document.getElementById('home-fleet-grid');
+  if (homeGrid && typeof FLEET !== 'undefined') {
+    homeGrid.innerHTML = HOME_PICKS.map((pickId, i) => {
+      const v = FLEET.find(c => c.id === pickId);
+      if (!v) return '';
+      return `
+        <a href="vehicle.html?id=${v.id}" class="fleet-card">
+          <div class="fleet-card-img">
+            <span class="fleet-card-img-tick"></span>
+            <div class="fleet-card-img-name">${v.model}</div>
+            <div class="fleet-card-img-meta">Unit ${String(i + 1).padStart(2, '0')}</div>
+          </div>
+          <div class="fleet-card-body">
+            <div class="fleet-card-cat">${v.category}</div>
+            <div class="fleet-card-name">${v.name}</div>
+            <div class="fleet-card-specs">${v.cardSpecs.map(s => `<span>${s}</span>`).join('')}</div>
+            <div class="fleet-card-foot">
+              <div><span class="fleet-price">$${v.price}</span><span class="fleet-price-unit">/ day</span></div>
+              <span class="fleet-card-btn">Reserve →</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+  });
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll-reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>

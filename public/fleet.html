@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fleet — Auto-motivation Rentals</title>
+<meta name="description" content="Browse the Auto-motivation rental fleet. Sedans, SUVs, sports cars and more — daily rates upfront, instant reservation.">
+<meta name="theme-color" content="#fbf7f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root { --font-detail: 'JetBrains Mono', 'SF Mono', Menlo, monospace; }
+
+  /* ── ISSUE MASTHEAD ── */
+  .masthead {
+    position: relative;
+    z-index: 2;
+    padding: 96px 40px 0;
+    max-width: 1320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .masthead-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-bright);
+    border-bottom: 1px solid var(--border-bright);
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .masthead-issue { color: var(--accent); font-weight: 500; }
+  .masthead-loc { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .masthead-live { display: inline-flex; align-items: center; gap: 8px; }
+  .masthead-live::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #2f9b5f;
+    border-radius: 50%;
+    animation: pulse 2.4s ease infinite;
+  }
+
+  /* ── HERO BANNER (page-local; replaces .page-banner here only) ── */
+  .hero-banner {
+    position: relative;
+    padding: 72px 40px 96px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    top: -10%; right: -10%;
+    width: 620px; height: 620px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,112,63,0.20) 0%, rgba(232,112,63,0.05) 45%, transparent 70%);
+    pointer-events: none;
+    z-index: -2;
+  }
+  .hero-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -25%; left: -10%;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,58,58,0.12) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: -2;
+  }
+  .hero-banner-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(rgba(14,58,58,0.045) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, rgba(14,58,58,0.045) 1px, transparent 1px) 0 0 / 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 80%);
+            mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 80%);
+    pointer-events: none;
+  }
+  .hero-banner-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+  }
+  .hero-banner-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 56px 0 28px;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) 0.05s forwards;
+  }
+  .hero-banner-eyebrow-rule {
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-banner-title {
+    font-family: var(--font-display);
+    font-size: clamp(54px, 9vw, 132px);
+    font-weight: 400;
+    color: var(--primary);
+    line-height: 0.94;
+    letter-spacing: -0.024em;
+    margin: 0;
+    max-width: 1100px;
+    opacity: 0;
+    animation: fadeUp 0.95s cubic-bezier(0.2, 0.6, 0.2, 1) 0.15s forwards;
+  }
+  .hero-banner-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .hero-banner-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    max-width: 560px;
+    margin: 28px 0 0;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) 0.3s forwards;
+  }
+
+  /* ── FLEET SECTION HEAD ── */
+  .fleet-section { background: var(--bg); padding: 96px 40px 120px; }
+  .fleet-section-inner { max-width: 1320px; margin: 0 auto; }
+  .fleet-section-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 64px;
+    align-items: end;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-bright);
+  }
+  .fleet-section-head-num {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10vw, 144px);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+  }
+  .fleet-section-head-text { padding-bottom: 16px; }
+  .fleet-section-tag {
+    font-family: var(--font-detail);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .fleet-section-tag-rule {
+    width: 28px; height: 1px;
+    background: var(--accent);
+  }
+  .fleet-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .fleet-section-title em { font-style: italic; color: var(--accent); font-weight: 500; }
+
+  /* ── FILTERS ── */
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label {
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-right: 12px;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.18s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .filter-count {
+    margin-left: auto;
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .filter-count em { font-style: normal; color: var(--accent); font-weight: 500; }
+
+  .fleet-empty {
+    text-align: center;
+    padding: 96px 24px;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 22px;
+    border: 1px dashed var(--border-bright);
+    border-radius: var(--radius-lg);
+  }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s cubic-bezier(0.2, 0.6, 0.2, 1),
+                transform 0.85s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .hero-banner-eyebrow, .hero-banner-title, .hero-banner-sub { animation: none !important; opacity: 1 !important; }
+  }
+
+  @media (max-width: 900px) {
+    .masthead { padding: 88px 24px 0; }
+    .masthead-loc { gap: 16px; font-size: 10px; }
+    .hero-banner { padding: 56px 24px 80px; }
+    .fleet-section { padding: 72px 24px; }
+    .fleet-section-head { grid-template-columns: 1fr; gap: 18px; }
+    .fleet-section-head-num { font-size: 72px; }
+    .filter-count { width: 100%; margin-left: 0; margin-top: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-logo"><span class="nav-logo-dot"></span>Auto-motivation <em>Rentals</em></a>
+  <div class="nav-links">
+    <a href="home.html" class="nav-link">Home</a>
+    <a href="fleet.html" class="nav-link active">Fleet</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="fleet.html" class="nav-cta">Reserve →</a>
+  </div>
+</nav>
+
+<!-- ISSUE MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-issue">Section · The Fleet</div>
+    <div class="masthead-loc">
+      <span class="masthead-live">All units inspected</span>
+      <span>Pompano Beach · 26.2378° N</span>
+      <span>Updated daily</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO BANNER -->
+<section class="hero-banner">
+  <div class="hero-banner-grid"></div>
+  <div class="hero-banner-inner">
+    <div class="hero-banner-eyebrow">
+      <span class="hero-banner-eyebrow-rule"></span>
+      Inventory · Listed Daily
+    </div>
+    <h1 class="hero-banner-title">Pick the car. <em>We handle the rest.</em></h1>
+    <p class="hero-banner-sub">Every car hand-picked, regularly serviced, and ready when you are. Click any vehicle for the spec sheet and instant reservation.</p>
+  </div>
+</section>
+
+<!-- FLEET GRID -->
+<section class="fleet-section">
+  <div class="fleet-section-inner">
+    <div class="fleet-section-head reveal">
+      <div class="fleet-section-head-num">01</div>
+      <div class="fleet-section-head-text">
+        <div class="fleet-section-tag">
+          <span class="fleet-section-tag-rule"></span>
+          The lineup · Updated for the season
+        </div>
+        <h2 class="fleet-section-title">Sedans, SUVs, <em>and the weekend toy</em>.</h2>
+      </div>
+    </div>
+
+    <div class="filters reveal">
+      <span class="filter-label">Filter</span>
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="Sedan">Sedans</button>
+      <button class="filter-btn" data-cat="SUV">SUVs</button>
+      <button class="filter-btn" data-cat="Sport">Sports</button>
+      <button class="filter-btn" data-cat="Luxury">Luxury</button>
+      <button class="filter-btn" data-cat="Van">Vans</button>
+      <span class="filter-count" id="filter-count"><em>00</em> showing</span>
+    </div>
+
+    <div class="fleet-grid reveal" id="fleet-grid">
+      <!-- Cards rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Auto-motivation</div>
+      <div class="footer-brand-desc">Premium car rentals from the team behind Auto Pals USA. Pompano Beach, Florida.</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Site</div>
+      <a href="home.html">Home</a><a href="fleet.html">Fleet</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <a href="mailto:automotivationent@gmail.com">automotivationent@gmail.com</a>
+      <a href="tel:+19549143862">(954) 914-3862</a>
+      <a href="#">Pompano Beach, FL</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Hours</div>
+      <a href="#">Mon–Fri · 9am–7pm</a>
+      <a href="#">Sat–Sun · 10am–5pm</a>
+      <a href="#">After hours by appt.</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> Auto-motivation Enterprises LLC</div>
+    <div>Built in Pompano Beach</div>
+  </div>
+</footer>
+
+<script src="fleet-data.js"></script>
+<script src="fleet-loader.js"></script>
+<script>
+;(async () => {
+  await window.fleetReady;
+  // FLEET is loaded from /api/fleet (with fleet-data.js fallback). See public/fleet-loader.js.
+  const grid = document.getElementById('fleet-grid');
+  const countEl = document.getElementById('filter-count');
+
+  function render(filter) {
+    const items = filter === 'all' ? FLEET : FLEET.filter(v => v.category === filter);
+    countEl.innerHTML = `<em>${String(items.length).padStart(2, '0')}</em> showing`;
+    if (!items.length) {
+      grid.innerHTML = '<div class="fleet-empty" style="grid-column: 1 / -1;">No vehicles in this category yet.</div>';
+      return;
+    }
+    grid.innerHTML = items.map((v, i) => `
+      <a href="vehicle.html?id=${v.id}" class="fleet-card">
+        <div class="fleet-card-img">
+          <span class="fleet-card-img-tick"></span>
+          <div class="fleet-card-img-name">${v.model}</div>
+          <div class="fleet-card-img-meta">Unit ${String(i + 1).padStart(2, '0')}</div>
+        </div>
+        <div class="fleet-card-body">
+          <div class="fleet-card-cat">${v.category}</div>
+          <div class="fleet-card-name">${v.name}</div>
+          <div class="fleet-card-specs">${v.cardSpecs.map(s => `<span>${s}</span>`).join('')}</div>
+          <div class="fleet-card-foot">
+            <div><span class="fleet-price">$${v.price}</span><span class="fleet-price-unit">/ day</span></div>
+            <span class="fleet-card-btn">Reserve →</span>
+          </div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  render('all');
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.cat);
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll-reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>
